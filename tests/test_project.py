@@ -123,8 +123,8 @@ class SettingsDocumentationTests(unittest.TestCase):
             with self.subTest(setting=name):
                 self.assertIn(name, text)
 
-    def test_settings_are_in_the_readme(self):
-        text = read("README.md")
+    def test_settings_are_in_the_settings_guide(self):
+        text = read("docs/settings.md")
         for name in sorted(self.names):
             with self.subTest(setting=name):
                 self.assertIn(name, text)

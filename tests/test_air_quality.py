@@ -153,7 +153,7 @@ class SettingTests(unittest.TestCase):
         self.assertFalse(u.AIR_QUALITY)
 
     def test_documented(self):
-        for path in ("README.md", ".env.example"):
+        for path in ("docs/settings.md", ".env.example"):
             text = (helpers.ROOT / path).read_text(encoding="utf-8")
             for name in ("OUTPOST_AIR_QUALITY", "OUTPOST_AIR_QUALITY_INDEX"):
                 with self.subTest(path=path, name=name):

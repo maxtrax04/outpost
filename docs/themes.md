@@ -41,7 +41,7 @@ If the name is misspelled or the folder has no `theme.css`, Outpost logs a warni
 
 More themes, made by other Outpost users, are in the
 [outpost-themes](https://github.com/maxtrax04/outpost-themes) repository; see
-[Community themes](../README.md#community-themes) in the README for how to use them.
+[Community themes](display.md#community-themes) for how to use them.
 
 ## Adding themes without rebuilding
 
@@ -64,7 +64,7 @@ With Docker Compose, add a line under `volumes:` in `docker-compose.yml`:
 ```
 
 With plain Docker, add `-v ./themes:/config/themes:ro`. On unRAID, see
-[Running on unRAID](../README.md#running-on-unraid) in the README.
+[Running on unRAID](install.md#running-on-unraid).
 
 Then:
 
@@ -86,7 +86,7 @@ To try it, copy the example theme from the repository: `cp -r examples/themes/so
 ### Themes in a username folder
 
 A folder that has no `theme.css` but holds theme folders is a username folder, as in the
-[community themes](../README.md#community-themes) repository. Its themes are named `<username>/<theme>`:
+[community themes](display.md#community-themes) repository. Its themes are named `<username>/<theme>`:
 
 ```
 themes/                 mounted at /config/themes
@@ -403,7 +403,7 @@ one severe, one moderate, and one minor alert.
 
 ### Reduced effects
 
-When effects are reduced (see "Reduced effects" in the [README](../README.md#reduced-effects)), the page has
+When effects are reduced (see [Reduced effects](display.md#reduced-effects)), the page has
 `data-effects="reduced"` on `<html>`. Outpost then sets `--scanlines: 0`, `--text-glow: none`, and
 `--icon-glow: none` over any theme, and stops all animations and transitions. A theme does not need to
 do anything for those.

@@ -34,7 +34,7 @@ class TemplateTests(unittest.TestCase):
         documented = {name for name, _, _ in build.settings()}
         self.assertIn("OUTPOST_DIM_END", documented)
         self.assertEqual({name for name in found if name.startswith("OUTPOST_")}, documented - build.LEFT_OUT)
-        # Everything in .env.example that isn't planned is in the README's table
+        # Everything in .env.example that isn't planned is in the settings table
         example = (ROOT / ".env.example").read_text(encoding="utf-8")
         planned = set()
         for block in example.split("\n\n"):

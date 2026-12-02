@@ -7,6 +7,10 @@ upgrade is listed under "Breaking changes" with the steps. Versions before it (0
 
 ## [Unreleased]
 
+### Changed
+
+- The README is now a short front page (#133), and its reference sections are guides in `docs/`: [settings](docs/settings.md), [installing and running](docs/install.md), [weather](docs/weather.md), [other places](docs/places.md), [map](docs/map.md), [sensors](docs/sensors.md), and [display](docs/display.md). Project layout, tests, icons, and the logo moved to CONTRIBUTING.md. A test checks every link between the docs.
+
 ## [2026.12.0] - 2026-12-01
 
 The first stable release: OpenWeatherMap as a provider, the `weather.json` format frozen, an unRAID template, screenshots, a privacy and license audit, and calendar versions. It is release candidate 2026.12.0-rc.1, unchanged, and replaces the 0.9.0 betas; there is no 0.9.0 release.

@@ -13,8 +13,8 @@ Self-hosted, themeable dashboard (weather first; later alerts, sensors, power, t
 - `web/`: `index.html`, `style.css`, `app.js`, `dim.js`, `effects.js`, `fit.js`, `clock.js`, `themes.js`, `gauges.js`, `data.js` (reads weather.json), `places.js` and `place-panel.js` (location search), `mvt.js`, `map.js`, and `radar.js` (map panel), `sensors.js` (sensor and power panels), `hourly.js` (hourly forecast strip), `manifest.webmanifest`, `themes/<name>/theme.css` (one folder per theme, since 0.5.0)
 - `assets/`: `icons/` (13 original SVGs), `logo/` (original logo: mark, wordmark, lockup), `app/` (favicon and PWA icons, built from the logo by `scripts/build-app-icons.js`), `fonts/` (Share Tech Mono 1.003 from Google Fonts, bundled since 0.2.0 with its OFL text)
 - `tests/`: unittest and `node --test`; fixtures use made-up locations; `tests/browser/check-themes.js` (Playwright, run by CI against the container); `tests/browser/take-screenshots.js` (the README's pictures in `docs/images/themes/` and `docs/images/phone.png`, run by `scripts/screenshots.sh`)
-- `docs/`: `data-format.md` and `schema/weather-v<N>.json` (the weather.json format; a new file per schema_version), `themes.md`, `releasing.md`, `github-workflow.md`
-- `unraid/outpost.xml`: the unRAID Community Apps template, built from the README's settings table by `scripts/build_unraid_template.py` (tests/test_unraid.py checks it is current), and `ca_profile.xml` at the root (the Community Apps profile, ca.unraid.net/submit/new); `app/outpost_env.py` drops empty OUTPOST_* variables (unRAID passes every template variable), imported first by every script that reads settings
+- `docs/`: user guides (`settings.md`, `install.md`, `weather.md`, `places.md`, `map.md`, `sensors.md`, `display.md`, `home-assistant.md`; the README is the short front page), `data-format.md` and `schema/weather-v<N>.json` (the weather.json format; a new file per schema_version), `themes.md`, `releasing.md`, `github-workflow.md`
+- `unraid/outpost.xml`: the unRAID Community Apps template, built from the settings table in `docs/settings.md` by `scripts/build_unraid_template.py` (tests/test_unraid.py checks it is current), and `ca_profile.xml` at the root (the Community Apps profile, ca.unraid.net/submit/new); `app/outpost_env.py` drops empty OUTPOST_* variables (unRAID passes every template variable), imported first by every script that reads settings
 - `homeassistant/`: the Home Assistant add-on (`repository.yaml`, `outpost/config.json`, DOCS, translations, icon and logo from `scripts/build-app-icons.js`); the release workflow copies it to maxtrax04/outpost-addon with `scripts/publish_addon.py` (betas to its `beta` branch, releases to `main`; needs the ADDON_REPO_TOKEN secret)
 - `design/`: design working files (logo concepts, Illustrator masters); git-ignored
 - `nginx/default.conf`: web server config; custom themes are mounted at `/config/themes` and win over `web/themes/`
@@ -24,7 +24,7 @@ Self-hosted, themeable dashboard (weather first; later alerts, sensors, power, t
 1. Privacy: never commit real `data/weather.json`, `.env`, keys, or anyone's real location. Sample data and fixtures use fictional places; tests that check region borders use public city centres.
 2. Original content only: no Fallout/Bethesda names, logos, art, or fonts. Keep `THIRD_PARTY.md` accurate.
 3. `app/` is Python standard library only (the image has no pip).
-4. Every new setting is added to `.env.example`, `README.md` (then rebuild `unraid/outpost.xml`), and has a test.
+4. Every new setting is added to `.env.example`, `docs/settings.md` (then rebuild `unraid/outpost.xml`), and has a test.
 5. Every user-visible change goes in `CHANGELOG.md` under `[Unreleased]`.
 6. Version lives only in the `VERSION` file.
 7. Write atomically to `/data`; on provider failure keep last good data marked `degraded`.

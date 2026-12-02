@@ -211,7 +211,7 @@ class AddonFolderTests(unittest.TestCase):
         self.assertIn("python3 ../scripts/publish_addon.py", workflow)
 
     def test_every_option_is_a_documented_setting(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = (ROOT / "docs" / "settings.md").read_text(encoding="utf-8")
         example = (ROOT / ".env.example").read_text(encoding="utf-8")
         for option in self.config["schema"]:
             name = a.setting_name(option)
@@ -233,8 +233,8 @@ class AddonFolderTests(unittest.TestCase):
     def test_switches_show_outposts_defaults(self):
         # Home Assistant shows an optional switch with no value as off, so a switch whose setting
         # defaults to on would look off while it is on: every switch is required and has the
-        # default from the README's settings table
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        # default from the settings table
+        readme = (ROOT / "docs" / "settings.md").read_text(encoding="utf-8")
         switches = [option for option, kind in self.config["schema"].items() if str(kind).startswith("bool")]
         self.assertIn("auto_dim", switches)
         for option in switches:
@@ -245,7 +245,7 @@ class AddonFolderTests(unittest.TestCase):
                 self.assertIs(self.config["options"][option], default == "true")
 
     def test_list_options_match_what_outpost_accepts(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = (ROOT / "docs" / "settings.md").read_text(encoding="utf-8")
         for option in ("provider", "openweathermap_plan", "alerts_provider", "units", "effects", "dim_mode"):
             values = re.match(r"list\((.*)\)\??$", self.config["schema"][option]).group(1).split("|")
             name = a.setting_name(option)
@@ -254,7 +254,7 @@ class AddonFolderTests(unittest.TestCase):
             block = example[:example.index(f"{name}=")].rsplit("\n\n", 1)[-1]
             for value in values:
                 with self.subTest(option=option, value=value):
-                    # In the README's row, or in the comment above the setting in .env.example
+                    # In the settings table row, or in the comment above the setting in .env.example
                     self.assertRegex(row + block, rf"(?<![\w-]){re.escape(value)}(?![\w-])")
 
 

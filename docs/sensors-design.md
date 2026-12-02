@@ -2,8 +2,8 @@
 
 Status: design for [#35](https://github.com/maxtrax04/outpost/issues/35), decided 2026-11-20 (Home
 Assistant and MQTT, a sensor panel and a power panel, in 0.7.0). All three steps (sensors from
-Home Assistant, power, and MQTT) are built. The README's
-"Sensors", "Power", and "MQTT" sections are the user guide.
+Home Assistant, power, and MQTT) are built. [sensors.md](sensors.md)
+is the user guide.
 
 ## What
 
