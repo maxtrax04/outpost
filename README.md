@@ -351,18 +351,20 @@ Every field is described in [docs/data-format.md](docs/data-format.md), with a [
 
 ## Running on unRAID
 
-Outpost has an unRAID template, [unraid/outpost.xml](unraid/outpost.xml), with the port, the `/data`
-folder, and every setting from the table above. The most used settings are shown; the rest are under
-"Show more settings", API keys and passwords are hidden as you type them, and settings with fixed
-choices are lists. The weather starts from Open-Meteo, which needs no key. unRAID sets `TZ` itself.
+Outpost is in Community Apps:
 
-Until Outpost is listed in Community Apps, add it from the template by hand:
+1. In the **Apps** tab, search for **Outpost** and choose **Install**.
+2. Set your location name, latitude, and longitude, and apply. The dashboard is at `http://<server>:8088`.
 
-1. Save [unraid/outpost.xml](https://raw.githubusercontent.com/maxtrax04/outpost/main/unraid/outpost.xml)
-   on the unRAID server as `/boot/config/plugins/dockerMan/templates-user/my-outpost.xml`, for example from
-   the terminal: `wget -O /boot/config/plugins/dockerMan/templates-user/my-outpost.xml <that address>`.
-2. In the **Docker** tab, choose **Add Container**, then pick **Outpost** under **User templates** in the **Template** list.
-3. Set your location name, latitude, and longitude, and apply. The dashboard is at `http://<server>:8088`.
+The template, [unraid/outpost.xml](unraid/outpost.xml), has the port, the `/data` folder, and every
+setting from the table above. The most used settings are shown; the rest are under "Show more
+settings", API keys and passwords are hidden as you type them, and settings with fixed choices are
+lists. The weather starts from Open-Meteo, which needs no key. unRAID sets `TZ` itself.
+
+Without Community Apps, save [unraid/outpost.xml](https://raw.githubusercontent.com/maxtrax04/outpost/main/unraid/outpost.xml)
+on the server as `/boot/config/plugins/dockerMan/templates-user/my-outpost.xml` (for example
+`wget -O /boot/config/plugins/dockerMan/templates-user/my-outpost.xml <that address>` in the terminal),
+then in the **Docker** tab choose **Add Container** and pick **Outpost** under **User templates**.
 
 The template maps:
 
