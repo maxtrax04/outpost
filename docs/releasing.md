@@ -120,13 +120,14 @@ run it after changing a setting's row. Community Apps reads it from `main`.
 `ca_profile.xml` at the repository root is the Community Apps profile (a non-empty `<Profile>` is
 required); `tests/test_unraid.py` checks its icon and links match the template's.
 
-To get Outpost listed in Community Apps (once):
+Outpost is listed in Community Apps (submitted and approved 2026-11-27 at
+https://ca.unraid.net/submit/new, which found the template in `unraid/`). Community Apps installs the
+`latest` image, so unRAID users get each stable release.
 
-1. At https://ca.unraid.net/submit/new, add the repository, run Validate and Scan, and submit.
-   It finds the template in `unraid/`. `<Support>` (and the profile's `<Forum>`) point at GitHub
-   issues; an unRAID forum thread is optional (if you start one, set `<Support>` in
-   `scripts/build_unraid_template.py` and `<Forum>` in `ca_profile.xml` to its address).
-2. After a change to the template or profile, run Validate and Scan there again.
+- After a change to the template or profile, run Validate and Scan there again.
+- `<Support>` (and the profile's `<Forum>`) point at GitHub issues; an unRAID forum thread is optional
+  (if you start one, set `<Support>` in `scripts/build_unraid_template.py` and `<Forum>` in
+  `ca_profile.xml` to its address).
 
 ## Screenshots
 
