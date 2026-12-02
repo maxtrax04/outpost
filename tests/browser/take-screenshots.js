@@ -4,13 +4,18 @@
 // hidden. Uses the bundled font, like any visitor.
 //
 // Settings (environment): OUTPOST_URL (default http://localhost:8088), SCREENSHOTS (the folder to
-// write to, default ./screenshots).
+// write to, default ./screenshots), COMMUNITY_THEMES (community theme names such as
+// maxtrax04/weather-desk, separated by commas: takes those instead, each as
+// <SCREENSHOTS>/<name>/screenshot.jpg, for the outpost-themes repository).
 
 const fs = require("fs");
 const { chromium } = require("playwright");
 
 const BASE = (process.env.OUTPOST_URL || "http://localhost:8088").replace(/\/$/, "");
 const OUT = process.env.SCREENSHOTS || "screenshots";
+// A 1 × 1 see-through PNG
+const CLEAR_TILE = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=", "base64");
+const COMMUNITY = (process.env.COMMUNITY_THEMES || "").split(",").map((name) => name.trim()).filter(Boolean);
 const WIDE = { width: 1280, height: 800 };
 const PHONE = { width: 390, height: 844 };
 const BUILT_IN = ["retro-crt", "amber-terminal", "command-center", "modern-dark", "field-station", "atomic-broadcast", "ink"];
@@ -71,6 +76,9 @@ async function shoot(browser, theme, viewport, path, options = {}) {
     const context = await browser.newContext({ viewport, locale: "en-US", timezoneId: "America/Los_Angeles",
         deviceScaleFactor: 1, isMobile: !!options.phone, hasTouch: !!options.phone });
     const page = await context.newPage();
+    // The radar is live, and real rain over the made-up clear day would contradict it: the radar stays
+    // on (its time and credit show) but every tile is see-through, as on a clear day
+    await page.route("**/tiles/radar/**", (route) => route.fulfill({ contentType: "image/png", body: CLEAR_TILE }));
     for (const address of ["**/data/weather.json*", "**/api/weather*"]) {
         await page.route(address, async (route) => {
             const response = await route.fetch();
@@ -88,16 +96,23 @@ async function shoot(browser, theme, viewport, path, options = {}) {
         return !panel || panel.hidden || document.getElementById("mapCanvas").width > 0;
     }, 10000);
     await page.waitForTimeout(4000);
+    const applied = await page.evaluate(() => document.documentElement.dataset.theme);
+    if (applied !== theme) throw new Error(`${theme}: the page shows "${applied}" instead (is the theme installed?)`);
     const font = await page.evaluate(() => [...document.fonts].some((face) => /Share Tech Mono/i.test(face.family) && face.status === "loaded"));
-    await page.screenshot({ path });
+    await page.screenshot(path.endsWith(".jpg") ? { path, type: "jpeg", quality: 85 } : { path });
     await context.close();
     console.log(`${path}${font ? "" : " (Share Tech Mono not used by this theme)"}`);
 }
 
 (async () => {
-    fs.mkdirSync(`${OUT}/themes`, { recursive: true });
     const browser = await chromium.launch();
     try {
+        if (COMMUNITY.length) {
+            // Community themes: each into its own folder, as the outpost-themes repository lays them out
+            for (const theme of COMMUNITY) await shoot(browser, theme, WIDE, `${OUT}/${theme}/screenshot.jpg`);
+            return;
+        }
+        fs.mkdirSync(`${OUT}/themes`, { recursive: true });
         for (const theme of BUILT_IN) await shoot(browser, theme, WIDE, `${OUT}/themes/${theme}.png`);
         await shoot(browser, "retro-crt", PHONE, `${OUT}/phone.png`, { phone: true });
     } finally {

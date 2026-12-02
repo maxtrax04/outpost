@@ -133,10 +133,16 @@ https://ca.unraid.net/submit/new, which found the template in `unraid/`). Commun
 
 The README's pictures (`docs/images/themes/*.png` and `docs/images/phone.png`) are taken by
 `scripts/screenshots.sh`: it builds the image and starts it with the mock data at the example location
-(never a real one), and `tests/browser/take-screenshots.js` tidies the readings into a likely day and
-takes every built-in theme. Take them again when a theme's look changes, when a theme is added (also add
-it to `BUILT_IN` in that script and to the README's table; `tests/test_project.py` checks), and before a
-release, so the footer shows that version.
+(never a real one), and `tests/browser/take-screenshots.js` tidies the readings into a likely day (with
+the radar shown but clear, since real rain would contradict it) and takes every built-in theme. Take them
+again when a theme's look changes, when a theme is added (also add it to `BUILT_IN` in that script and to
+the README's table; `tests/test_project.py` checks), and before a release, so the footer shows that
+version.
+
+The community themes' pictures are taken the same way: clone maxtrax04/outpost-themes and run
+`scripts/screenshots.sh <that folder>`. It mounts the folder as the custom themes and writes each theme's
+`<user>/<theme>/screenshot.jpg` there; commit them in that repository. Take them again after a release
+that changes the dashboard (new panels or readings), so the gallery shows what people get.
 
 ## Before pushing, every time
 
