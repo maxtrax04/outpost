@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Build the unRAID Community Apps template (unraid/outpost.xml) from the README's settings table, so
-every setting, its default, and its description stay the same in both.
+Build the unRAID Community Apps template (unraid/outpost.xml) from the settings table in docs/settings.md,
+so every setting, its default, and its description stay the same in both.
 
     python3 scripts/build_unraid_template.py           write unraid/outpost.xml
     python3 scripts/build_unraid_template.py --check   fail if it is out of date (tests/test_unraid.py)
@@ -16,7 +16,7 @@ from typing import List, Tuple
 from xml.sax.saxutils import escape, quoteattr
 
 ROOT = Path(__file__).resolve().parent.parent
-README = ROOT / "README.md"
+SETTINGS = ROOT / "docs" / "settings.md"
 TEMPLATE = ROOT / "unraid" / "outpost.xml"
 
 PROJECT = "https://github.com/maxtrax04/outpost"
@@ -47,11 +47,11 @@ OVERVIEW = ("Outpost is a self-hosted, themeable weather dashboard for wall-moun
             "air quality, an optional map with rain radar, and sensor and power readings from Home Assistant or MQTT. "
             "Weather comes from Open-Meteo by default (no key needed); the National Weather Service, MET Norway, "
             "Pirate Weather, and OpenWeatherMap are also available. Set your latitude and longitude, then open the "
-            "web UI. All settings are described in the README.")
+            "web UI. All settings are described in docs/settings.md on GitHub.")
 
 
 def plain(text: str) -> str:
-    """README Markdown as plain text: links become their text, code and emphasis marks go."""
+    """Markdown as plain text: links become their text, code and emphasis marks go."""
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     text = text.replace("`", "").replace("**", "")
     text = re.sub(r"\*\(([^)]*)\)\*", r"(\1)", text)
@@ -59,9 +59,9 @@ def plain(text: str) -> str:
 
 
 def settings() -> List[Tuple[str, str, str]]:
-    """(name, default, description) for each row of the README's settings table."""
+    """(name, default, description) for each row of the settings table in docs/settings.md."""
     rows = []
-    for line in README.read_text(encoding="utf-8").splitlines():
+    for line in SETTINGS.read_text(encoding="utf-8").splitlines():
         match = re.match(r"^\| `(OUTPOST_[A-Z0-9_]+)`(?: / `(OUTPOST_[A-Z0-9_]+)`)? \| (.*?) \| (.*) \|$", line)
         if not match:
             continue
@@ -108,7 +108,7 @@ def build() -> str:
     order = {name: index for index, name in enumerate(ALWAYS_SHOWN)}
     rows.sort(key=lambda row: order.get(row[0], len(order)))
     head = f'''<?xml version="1.0"?>
-<!-- Built by scripts/build_unraid_template.py from the README's settings table; edit those, not this. -->
+<!-- Built by scripts/build_unraid_template.py from the settings table in docs/settings.md; edit that, not this. -->
 <Container version="2">
   <Name>Outpost</Name>
   <Repository>ghcr.io/maxtrax04/outpost:latest</Repository>

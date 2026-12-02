@@ -41,7 +41,8 @@ sometimes API keys. Before you post anything in an issue, pull request, or scree
 
 - Add or update tests for behavior you change. Tests never call the network; use the saved samples in
   `tests/fixtures/` (with made-up locations).
-- If you add or change a setting, document it in `.env.example` and the README table. A test checks this.
+- If you add or change a setting, document it in `.env.example` and the table in [docs/settings.md](docs/settings.md), then
+  rebuild the unRAID template with `python3 scripts/build_unraid_template.py`. Tests check all three.
 - Add a line under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
 
 ## Setting up
@@ -65,8 +66,29 @@ Run the tests (no Python or Node install needed):
 .\scripts\test.ps1            # Windows PowerShell
 ```
 
+Or, with Python 3.12+ and Node 22+ installed:
+
+```
+python -m unittest discover -s tests -b
+TZ=UTC node --test
+```
+
+Tests run automatically on every pull request (`.github/workflows/ci.yml`), and never call the network:
+weather responses are saved samples in `tests/fixtures/` with made-up locations.
+
 Windows tip: shell scripts must keep Unix (LF) line endings, or they fail inside the container. The
 `.gitattributes` file handles this; CI also checks it.
+
+## Project layout
+
+```
+app/        Updater, API server, health check, and provider modules (Python)
+web/        Dashboard front end (HTML, CSS, JS) and the built-in themes
+assets/     Weather icons, app (home-screen) icons, the logo, and fonts
+docs/       Guides, the weather.json format, and design notes
+tests/      Automated tests and sample data
+data/       Generated weather.json and config.json (runtime, not committed)
+```
 
 ## Making a change
 
@@ -82,10 +104,23 @@ The full walkthrough, with commands, is in [docs/github-workflow.md](docs/github
 
 - **A weather provider:** add a module in `app/providers/` with a `fetch(latitude, longitude, user_agent)` that
   returns the normalized data (see `openmeteo.py` and `nws.py`), wire it into `outpost_updater.py`, add fixtures
-  and tests, and add it to the README provider table with its attribution and terms.
+  and tests, and add it to the provider table in [docs/weather.md](docs/weather.md) with its attribution and terms.
 - **A theme:** copy a folder in `web/themes/`, follow [docs/themes.md](docs/themes.md), and check text contrast
-  (a test does this for you).
-- **An icon:** follow the steps in the README's Icons section.
+  (a test does this for you). Add it to the README's theme pictures too (see "Screenshots" in
+  [docs/releasing.md](docs/releasing.md#screenshots)).
+- **An icon:** see [Icons and logo](#icons-and-logo).
+
+## Icons and logo
+
+Outpost ships an original, monochrome icon set (13 icons covering clear, cloudy, fog, drizzle, rain, sleet, snow, storm, wind, day and night variants, and an "unknown" fallback). Icons are plain SVGs in `assets/icons/` and are tinted with CSS, so themes can recolor them.
+
+![Outpost icon set](docs/images/icon-set.png)
+
+To add or change an icon, draw it on a 64x64 grid with a 3px stroke, square caps, and `currentColor`, then add its name to the `ICONS` list in `web/app.js`.
+
+The Outpost logo is an original stencil plate design in `assets/logo/`: `mark.svg` (the square "OP" plate), `wordmark.svg` (the plate reading OUTPOST, shown in the dashboard header), and `lockup.svg` (both together). Like the icons, they are one-color SVGs tinted with CSS, so each theme shows them in its own colors. A theme can show the plain text title instead (see `--title-logo` in [docs/themes.md](docs/themes.md#tokens)).
+
+The favicon and home-screen icons in `assets/app/` are made from `mark.svg`. After changing the mark, rebuild them with `scripts/build-app-icons.js` (the command is at the top of the file); a test fails if the favicon no longer matches the mark.
 
 ## Security problems
 

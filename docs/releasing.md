@@ -113,7 +113,7 @@ Check that the weather services Outpost uses still offer the versions it asks fo
 
 ## unRAID template
 
-`unraid/outpost.xml` is built from the README's settings table by
+`unraid/outpost.xml` is built from the settings table in `docs/settings.md` by
 `python3 scripts/build_unraid_template.py`; `tests/test_unraid.py` fails when it is out of date, so
 run it after changing a setting's row. Community Apps reads it from `main`.
 

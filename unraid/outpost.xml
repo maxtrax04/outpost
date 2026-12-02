@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- Built by scripts/build_unraid_template.py from the README's settings table; edit those, not this. -->
+<!-- Built by scripts/build_unraid_template.py from the settings table in docs/settings.md; edit that, not this. -->
 <Container version="2">
   <Name>Outpost</Name>
   <Repository>ghcr.io/maxtrax04/outpost:latest</Repository>
@@ -9,7 +9,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/maxtrax04/outpost/issues</Support>
   <Project>https://github.com/maxtrax04/outpost</Project>
-  <Overview>Outpost is a self-hosted, themeable weather dashboard for wall-mounted displays, tablets, and phones, with a retro terminal look. It shows current conditions, an hourly and 5-day forecast, official alerts, air quality, an optional map with rain radar, and sensor and power readings from Home Assistant or MQTT. Weather comes from Open-Meteo by default (no key needed); the National Weather Service, MET Norway, Pirate Weather, and OpenWeatherMap are also available. Set your latitude and longitude, then open the web UI. All settings are described in the README.</Overview>
+  <Overview>Outpost is a self-hosted, themeable weather dashboard for wall-mounted displays, tablets, and phones, with a retro terminal look. It shows current conditions, an hourly and 5-day forecast, official alerts, air quality, an optional map with rain radar, and sensor and power readings from Home Assistant or MQTT. Weather comes from Open-Meteo by default (no key needed); the National Weather Service, MET Norway, Pirate Weather, and OpenWeatherMap are also available. Set your latitude and longitude, then open the web UI. All settings are described in docs/settings.md on GitHub.</Overview>
   <Category>HomeAutomation: Tools:</Category>
   <WebUI>http://[IP]:[PORT:80]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/maxtrax04/outpost/main/unraid/outpost.xml</TemplateURL>

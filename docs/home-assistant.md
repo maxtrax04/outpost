@@ -23,12 +23,12 @@ The add-on (experimental) runs Outpost in Home Assistant itself, from the same i
    sidebar** there for an **Outpost** item in the sidebar.
 3. For the map, turn on **Map** in its options and set **Contact** (OpenStreetMap's tiles need it).
 4. To show your own sensors on the dashboard, list their entity IDs under **Sensors** in its options, one
-   per line (see [Sensors](../README.md#sensors)). For the power panel, set the **Power** entities (see
-   [Power](../README.md#power)). The add-on reads them from Home Assistant itself. MQTT topics work too
-   (`mqtt:shed/temperature`, see [MQTT](../README.md#mqtt)), from the Mosquitto broker add-on with nothing to set.
+   per line (see [Sensors](sensors.md)). For the power panel, set the **Power** entities (see
+   [Power](sensors.md#power)). The add-on reads them from Home Assistant itself. MQTT topics work too
+   (`mqtt:shed/temperature`, see [MQTT](sensors.md#mqtt)), from the Mosquitto broker add-on with nothing to set.
 
 It uses Home Assistant's home location, name, time zone, and units unless you set others in its options.
-Each option is one of Outpost's [settings](../README.md#settings) (`map_zoom` is `OUTPOST_MAP_ZOOM`, and so
+Each option is one of Outpost's [settings](settings.md) (`map_zoom` is `OUTPOST_MAP_ZOOM`, and so
 on). Your own themes go in the add-on's configuration folder, under `themes/`.
 
 The sidebar panel is for people logged in to Home Assistant. For a wall tablet, give the add-on a port on
@@ -65,7 +65,7 @@ aspect_ratio: "16:9"
 - `aspect_ratio` sets the card's height (`16:9`, or a percentage of its width such as `75%`). Add
   `fit=on` to the address (`?theme=modern-dark&fit=on`) to fit the whole dashboard into the card.
 - The address takes the same options as any screen: `theme`, `effects=reduced`, `clock=24`, and `fit`.
-  See the [README](../README.md#themes).
+  See [Display](display.md) and the [themes](../README.md#themes).
 - For a whole page instead of a card, add a dashboard of the **Webpage** type (Settings, Dashboards, Add
   dashboard) with the same address.
 

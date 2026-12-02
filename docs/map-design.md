@@ -1,7 +1,7 @@
 # Map design note
 
 Status: design for [#32](https://github.com/maxtrax04/outpost/issues/32), decided 2026-11-17. Both steps, the base map
-and radar, are built (0.7.0). The README's "Map" section is the user guide.
+and radar, are built (0.7.0). [map.md](map.md) is the user guide.
 
 ## What
 

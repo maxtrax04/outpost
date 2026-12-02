@@ -84,7 +84,7 @@ class SettingTests(unittest.TestCase):
 
     def test_every_setting_is_documented(self):
         example = (ROOT / ".env.example").read_text(encoding="utf-8")
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = (ROOT / "docs" / "settings.md").read_text(encoding="utf-8")
         for name in ("OUTPOST_MAP", "OUTPOST_MAP_ZOOM", "OUTPOST_MAP_TILES"):
             self.assertIn(f"{name}=", example)
             self.assertIn(f"| `{name}` |", readme)
