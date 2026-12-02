@@ -7,9 +7,9 @@ upgrade is listed under "Breaking changes" with the steps. Versions before it (0
 
 ## [Unreleased]
 
-## [2026.12.0-rc.1] - 2026-11-27
+## [2026.12.0] - 2026-12-01
 
-The first release candidate for the first stable release, 2026.12.0: OpenWeatherMap as a provider, the `weather.json` format frozen, an unRAID template, screenshots, a privacy and license audit, and calendar versions. It replaces the 0.9.0 betas; there is no 0.9.0 release.
+The first stable release: OpenWeatherMap as a provider, the `weather.json` format frozen, an unRAID template, screenshots, a privacy and license audit, and calendar versions. It is release candidate 2026.12.0-rc.1, unchanged, and replaces the 0.9.0 betas; there is no 0.9.0 release.
 
 ### Added
 
