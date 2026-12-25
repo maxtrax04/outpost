@@ -1,12 +1,13 @@
 # Home Assistant
 
-Outpost works with [Home Assistant](https://www.home-assistant.io) in two ways, and they can be combined:
+Outpost works with [Home Assistant](https://www.home-assistant.io) in several ways, and they can be combined:
 
 - **[The add-on](#the-add-on)** runs Outpost inside Home Assistant (Home Assistant OS or Supervised), with
   an Outpost panel in the sidebar.
 - **[Show the dashboard](#show-the-dashboard)** on a Home Assistant dashboard, with a Webpage card.
-- **[Use the readings](#use-the-readings)** in Home Assistant, from Outpost's `weather.json`, as sensors and as
-  a weather entity for automations, history graphs, and the built-in weather cards.
+- **[The integration](#the-integration)** brings Outpost's weather, forecasts, and alerts into Home Assistant,
+  for automations, history graphs, and the built-in weather cards.
+- **[Use the readings with YAML](#use-the-readings-with-yaml)** does the same by hand, without installing anything.
 
 The examples use `http://outpost.local:8088` for Outpost and `http://homeassistant.local:8123` for Home
 Assistant. Use your own addresses. They were checked with Home Assistant 2026.11.
@@ -80,7 +81,19 @@ aspect_ratio: "16:9"
 - **A reverse proxy adds its own `X-Frame-Options` or `Content-Security-Policy`:** browsers apply both, so
   the proxy's header can block the frame even when Outpost allows it.
 
-## Use the readings
+## The integration
+
+[Outpost for Home Assistant](https://github.com/maxtrax04/outpost-homeassistant) is installed with
+[HACS](https://hacs.xyz) and asks only for Outpost's address. It adds a weather entity with daily and hourly
+forecasts, and sensors for the readings, air quality, and alerts. It needs Home Assistant 2026.11 or later.
+Its [README](https://github.com/maxtrax04/outpost-homeassistant#install) has the steps.
+
+It is separate from the add-on, which runs Outpost itself. To use both, give the add-on a port on its
+**Network** settings, and enter Home Assistant's address with that port.
+
+## Use the readings with YAML
+
+The integration above does this for you. Use one or the other, since both make a `weather.outpost` entity.
 
 Home Assistant's [RESTful integration](https://www.home-assistant.io/integrations/rest/) reads
 `http://outpost.local:8088/data/weather.json`. Every field is described in
@@ -284,5 +297,5 @@ Humidity is always `%`, and wind direction always `°`.
 
 ## Coming later
 
-A custom integration, so Outpost's readings show up in Home Assistant without the YAML above, is being
-considered ([#100](https://github.com/maxtrax04/outpost/issues/100)).
+The integration finding the add-on by itself, with no address to enter
+([#100](https://github.com/maxtrax04/outpost/issues/100)).
