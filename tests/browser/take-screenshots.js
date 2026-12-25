@@ -86,7 +86,7 @@ async function shoot(browser, theme, viewport, path, options = {}) {
             return route.fulfill({ response, json: showcase(await response.json()) });
         });
     }
-    await page.goto(`${BASE}/?theme=${theme}`, { waitUntil: "networkidle" });
+    await page.goto(`${BASE}/?theme=${theme}&holiday=off`, { waitUntil: "networkidle" });
     const ready = await waitFor(page, () => /\d/.test(document.getElementById("temperature").textContent)
         && !document.body.classList.contains("theme-loading") && document.fonts.status === "loaded", 10000);
     if (!ready) throw new Error(`${theme}: the dashboard never finished loading`);

@@ -312,6 +312,7 @@ def build_ui_config() -> Dict[str, Any]:
         "effects_toggle": env_flag("OUTPOST_EFFECTS_TOGGLE", True),
         "clock": clock_setting(),
         "clock_toggle": env_flag("OUTPOST_CLOCK_TOGGLE", True),
+        "holidays": env_flag("OUTPOST_HOLIDAYS", True),
     }
 
 THEME_FILE = "theme.css"

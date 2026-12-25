@@ -342,6 +342,7 @@ These attributes on `<html>` let a theme react to the page's state with selector
 | `data-signal` | The weather data: `waiting` (not loaded yet), `ok`, `degraded` (old or partial data, such as the last good data kept after a failed update), or `offline` (the data could not be read) |
 | `data-effects` | `full` or `reduced` (see [Reduced effects](#reduced-effects)) |
 | `data-clock` | `12`, `24`, or `auto` (the browser's language decides) |
+| `data-holiday` | `christmas` while the [holiday lights](#holiday-lights) are up; absent otherwise |
 | `data-fit` | `on` while [fitting to the screen](#fit-to-screen) |
 
 ### Sensors
@@ -400,6 +401,20 @@ With no alerts, the page shows one of two quiet states, depending on `OUTPOST_AL
 
 To see how a theme shows alerts, run the mock provider with `OUTPOST_MOCK_ALERTS=true`. It always includes
 one severe, one moderate, and one minor alert.
+
+### Holiday lights
+
+At Christmas (see [Holidays](display.md#holidays)) a string of lights, `#holidayLights`, hangs around the
+screen, in front of `.frame`, and the December 25 forecast card gets `data-holiday="christmas"` and a small
+`.holiday-tree`. Preview them with `?holiday=christmas`. A theme needs to do nothing for them, but may set:
+
+| Token | What |
+|---|---|
+| `--holiday-1` to `--holiday-4` | The bulb colors (the tree's baubles use 1, 2, and 4) |
+| `--holiday-wire`, `--holiday-outline` | The wire and caps, and an outline around each bulb (none by default) |
+| `--holiday-halo` | The strength of the glow around each bulb, 0 to 1 |
+| `--holiday-twinkle` | The bulbs' `animation`, or `none` |
+| `--holiday-tree`, `--holiday-trunk`, `--holiday-star` | The tree's colors |
 
 ### Reduced effects
 

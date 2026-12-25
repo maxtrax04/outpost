@@ -25,6 +25,7 @@ All settings are environment variables, set in `.env` (Compose) or in your conta
 | `OUTPOST_CLOCK_TOGGLE` | `true` | Show the "24-hour clock" checkbox in the theme panel. Set `false` so viewers cannot change `OUTPOST_CLOCK`. |
 | `OUTPOST_SUBTITLE` | *(empty)* | Optional line under the title. Empty hides it; `{date}` and `{time}` show the current date and time. |
 | `OUTPOST_HOURLY` | `true` | The hourly forecast at the top of the forecast panel: the next hours with their temperature and chance of rain. `false` hides it. |
+| `OUTPOST_HOLIDAYS` | `true` | A small surprise on the dashboard at Christmas. `false` turns it off. See [Holidays](display.md#holidays). |
 | `OUTPOST_AIR_QUALITY` | `true` | Air quality and pollen on the dashboard and in `weather.json`, from the Copernicus Atmosphere Monitoring Service's forecasts through Open-Meteo. `false` turns it off. See [Air quality](weather.md#air-quality). |
 | `OUTPOST_AIR_QUALITY_INDEX` | `auto` | `us` (US AQI) or `european` (European Air Quality Index); `auto` uses the US AQI in the US and its territories and the European one everywhere else. |
 | `OUTPOST_ALERTS_ALWAYS_SHOW` | `false` | `false` hides the Alerts panel when there are none; `true` always shows it. See [Alerts](weather.md#alerts). |

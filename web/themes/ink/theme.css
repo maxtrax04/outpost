@@ -31,6 +31,19 @@
     --title-spacing: 0.12em;
     --title-logo: 1;
 
+    /* Christmas lights: black and white bulbs that hold still, since every change redraws the panel */
+    --holiday-1: #000000;
+    --holiday-2: #ffffff;
+    --holiday-3: #000000;
+    --holiday-4: #ffffff;
+    --holiday-wire: #000000;
+    --holiday-outline: #000000;
+    --holiday-halo: 0;
+    --holiday-twinkle: none;
+    --holiday-tree: #000000;
+    --holiday-trunk: #000000;
+    --holiday-star: #000000;
+
     /* A wall panel can't scroll: fit the page to the screen, and grow it on big panels */
     --fit-screen: 1;
     --fit-width: 100vw;

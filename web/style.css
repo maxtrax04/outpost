@@ -135,8 +135,8 @@ body::before {
     to { transform: translateY(334%); } /* the band is 30% of the screen, so this is just past the bottom */
 }
 
-/* Layers, bottom to top: page content, scanlines and the rolling band (40), the .frame decoration (50), the theme
-   switcher (100), and the night dimming (9999). */
+/* Layers, bottom to top: page content, scanlines and the rolling band (40), the .frame decoration (50), the
+   holiday lights (60), the theme switcher (100), and the night dimming (9999). */
 
 /* An empty full-screen layer for a theme to draw a bezel or frame on (with ::before and ::after, or
    a background). It never catches taps. */
@@ -146,6 +146,36 @@ body::before {
     z-index: 50;
     pointer-events: none;
 }
+
+/* Christmas lights around the screen (holiday.js), on December 24 and 25. They hang in front of a
+   theme's .frame. A theme may set --holiday-1 to -4 (the bulbs), --holiday-wire, --holiday-halo (the
+   glow's strength), and --holiday-twinkle (an animation, or none). One color rests at a time, once a
+   second, which is slow enough not to flash and cheap for wall tablets to draw. */
+.holiday-lights {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow: hidden;
+    pointer-events: none;
+}
+.holiday-lights svg { position: absolute; inset: 0; display: block; }
+.holiday-wire { fill: none; stroke: var(--holiday-wire, #2f5d3a); stroke-width: 1.5; }
+.holiday-cap { fill: var(--holiday-wire, #2f5d3a); }
+.holiday-bulb { stroke: var(--holiday-outline, none); }
+.holiday-halo { opacity: var(--holiday-halo, 0.28); }
+.holiday-bulbs { animation: var(--holiday-twinkle, holiday-twinkle 4s step-end infinite); }
+.holiday-bulbs-1, .holiday-bauble-1 { fill: var(--holiday-1, #ff4b3e); }
+.holiday-bulbs-2, .holiday-bauble-2 { fill: var(--holiday-2, #ffc23d); }
+.holiday-bulbs-3, .holiday-bauble-3 { fill: var(--holiday-3, #48d65c); }
+.holiday-bulbs-4, .holiday-bauble-4 { fill: var(--holiday-4, #4aa8ff); }
+.holiday-bulbs-2 { animation-delay: -3s; }
+.holiday-bulbs-3 { animation-delay: -2s; }
+.holiday-bulbs-4 { animation-delay: -1s; }
+@keyframes holiday-twinkle {
+    0% { opacity: 0.35; }
+    25%, 100% { opacity: 1; }
+}
+:root[data-effects="reduced"] .holiday-halo { opacity: 0; }
 
 /* Day/night dimming: a black layer whose opacity is set from --dim (1 = full brightness).
    The fade is only enabled after the first paint so a reload at night doesn't visibly fade in. */
@@ -410,6 +440,12 @@ h2 { margin-top: 0; letter-spacing: 0.1em; }
 }
 
 .forecast-icon { width: 64px; aspect-ratio: 1; margin: 6px auto; }
+/* The tree on December 25 (holiday.js), at the foot of the weather icon, taking no room of its own */
+.forecast-icon-wrap { position: relative; }
+.holiday-tree { position: absolute; bottom: 0; left: calc(50% + 24px); width: 27px; height: 36px; }
+.holiday-branches { fill: var(--holiday-tree, #2f9e4f); }
+.holiday-trunk { fill: var(--holiday-trunk, #9a6a3a); }
+.holiday-star { fill: var(--holiday-star, #ffd75e); }
 .forecast-extra { display: block; }
 .forecast-amount { color: var(--text-dim); white-space: nowrap; }
 
@@ -699,6 +735,7 @@ footer {
     .forecast-extra { grid-area: extra; justify-self: end; white-space: nowrap; font-size: 0.85em; color: var(--text-dim); }
     .forecast-uv { display: none; } /* UV is shown in the current conditions; keep the rows short */
     .forecast-icon { width: 44px; margin: 0; }
+    .holiday-tree { left: auto; right: -6px; bottom: -2px; width: 18px; height: 24px; }
 }
 
 /* Very small phones: slightly smaller text so labels such as "Visibility" fit */

@@ -7,6 +7,12 @@ upgrade is listed under "Breaking changes" with the steps. Versions before it (0
 
 ## [Unreleased]
 
+## [2026.12.1] - 2026-12-24
+
+### Added
+
+- Christmas lights (#137) around the edge of the screen on December 24 and 25, in every theme, and a small tree on December 25 in the forecast. They hold still with reduced effects and on `ink`. Set `OUTPOST_HOLIDAYS=false` (also a Home Assistant add-on option) to turn them off, or add `?holiday=christmas` to the address to see them on any day. Themes can recolor them (docs/themes.md, "Holiday lights").
+
 ### Changed
 
 - The README is now a short front page (#133), and its reference sections are guides in `docs/`: [settings](docs/settings.md), [installing and running](docs/install.md), [weather](docs/weather.md), [other places](docs/places.md), [map](docs/map.md), [sensors](docs/sensors.md), and [display](docs/display.md). Project layout, tests, icons, and the logo moved to CONTRIBUTING.md. A test checks every link between the docs.

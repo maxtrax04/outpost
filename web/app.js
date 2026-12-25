@@ -86,7 +86,7 @@ function setBanner(visible) {
     document.getElementById("alertBanner").classList.toggle("visible", visible);
 }
 
-function renderForecast(periods, units) {
+function renderForecast(periods, units, config) {
     const system = units.system;
     const container = document.getElementById("forecastContainer");
     container.replaceChildren();
@@ -106,7 +106,10 @@ function renderForecast(periods, units) {
         return element;
     };
 
-    periods.slice(0, 5).forEach(period => {
+    const shown = periods.slice(0, 5);
+    const treeDay = OutpostHoliday.treeIndex(shown.map((period) => period.day), OutpostHoliday.mode(config, window.location.search));
+
+    shown.forEach((period, index) => {
         const card = document.createElement("div");
         card.className = "forecast-card";
         OutpostGauges.applyForecast(card, period, system);
@@ -119,6 +122,10 @@ function renderForecast(periods, units) {
         icon.className = "wx-icon forecast-icon";
         setIcon(icon, period.icon, period.condition);
         iconWrap.appendChild(icon);
+        if (index === treeDay) {
+            card.dataset.holiday = "christmas";
+            iconWrap.appendChild(OutpostHoliday.tree());
+        }
 
         const condition = text("forecast-condition", period.condition || "Unknown");
         const temps = text("forecast-temps", `${valueOrDash(period.high, "°")} / ${valueOrDash(period.low, "°")}`);
@@ -396,7 +403,7 @@ async function loadWeather(config, place) {
         setSignal(isOk ? "ok" : "degraded");
         setBanner(!isOk);
 
-        renderForecast(weather.forecast, units);
+        renderForecast(weather.forecast, units, config);
         OutpostHourly.render(document, weather, config, setIcon);
         renderAlertsSection(weather, config);
     } catch (error) {
@@ -577,6 +584,7 @@ async function refresh() {
     renderThemeSwitcher(config, locationSearch);
     // Weather first: it says which time zone the times below are shown in
     await loadWeather(config, place);
+    OutpostHoliday.apply(config, OutpostClock.getZone());
     OutpostPlacePanel.configure({ on: locationSearch, homeName });
     renderSubtitle(config);
     renderSun(here);
