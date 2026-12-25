@@ -7,7 +7,7 @@ upgrade is listed under "Breaking changes" with the steps. Versions before it (0
 
 ## [Unreleased]
 
-## [2027.1.0-beta.1] - 2026-12-24
+## [2026.12.1] - 2026-12-24
 
 ### Added
 
