@@ -7,6 +7,12 @@ upgrade is listed under "Breaking changes" with the steps. Versions before it (0
 
 ## [Unreleased]
 
+## [2026.12.2] - 2026-12-24
+
+### Changed
+
+- The Christmas lights twinkle at random, each bulb at its own pace, instead of one color at a time. They still hold still with reduced effects and on `ink`.
+
 ## [2026.12.1] - 2026-12-24
 
 ### Added

@@ -149,8 +149,9 @@ body::before {
 
 /* Christmas lights around the screen (holiday.js), on December 24 and 25. They hang in front of a
    theme's .frame. A theme may set --holiday-1 to -4 (the bulbs), --holiday-wire, --holiday-halo (the
-   glow's strength), and --holiday-twinkle (an animation, or none). One color rests at a time, once a
-   second, which is slow enough not to flash and cheap for wall tablets to draw. */
+   glow's strength), and --holiday-twinkle (an animation, or none). Each bulb dims for a
+   moment at its own random pace (holiday.js sets its duration and delay), in steps, not fades,
+   which are cheaper for wall tablets to draw. */
 .holiday-lights {
     position: fixed;
     inset: 0;
@@ -163,17 +164,14 @@ body::before {
 .holiday-cap { fill: var(--holiday-wire, #2f5d3a); }
 .holiday-bulb { stroke: var(--holiday-outline, none); }
 .holiday-halo { opacity: var(--holiday-halo, 0.28); }
-.holiday-bulbs { animation: var(--holiday-twinkle, holiday-twinkle 4s step-end infinite); }
+.holiday-light { animation: var(--holiday-twinkle, holiday-twinkle 4s step-end infinite); }
 .holiday-bulbs-1, .holiday-bauble-1 { fill: var(--holiday-1, #ff4b3e); }
 .holiday-bulbs-2, .holiday-bauble-2 { fill: var(--holiday-2, #ffc23d); }
 .holiday-bulbs-3, .holiday-bauble-3 { fill: var(--holiday-3, #48d65c); }
 .holiday-bulbs-4, .holiday-bauble-4 { fill: var(--holiday-4, #4aa8ff); }
-.holiday-bulbs-2 { animation-delay: -3s; }
-.holiday-bulbs-3 { animation-delay: -2s; }
-.holiday-bulbs-4 { animation-delay: -1s; }
 @keyframes holiday-twinkle {
-    0% { opacity: 0.35; }
-    25%, 100% { opacity: 1; }
+    0% { opacity: 0.3; }
+    12%, 100% { opacity: 1; }
 }
 :root[data-effects="reduced"] .holiday-halo { opacity: 0; }
 

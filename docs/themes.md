@@ -413,7 +413,7 @@ screen, in front of `.frame`, and the December 25 forecast card gets `data-holid
 | `--holiday-1` to `--holiday-4` | The bulb colors (the tree's baubles use 1, 2, and 4) |
 | `--holiday-wire`, `--holiday-outline` | The wire and caps, and an outline around each bulb (none by default) |
 | `--holiday-halo` | The strength of the glow around each bulb, 0 to 1 |
-| `--holiday-twinkle` | The bulbs' `animation`, or `none` |
+| `--holiday-twinkle` | Each bulb's `animation`, or `none`. Outpost gives every bulb a random duration and delay |
 | `--holiday-tree`, `--holiday-trunk`, `--holiday-star` | The tree's colors |
 
 ### Reduced effects
