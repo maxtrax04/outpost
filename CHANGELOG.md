@@ -7,6 +7,10 @@ upgrade is listed under "Breaking changes" with the steps. Versions before it (0
 
 ## [Unreleased]
 
+### Added
+
+- An [integration for Home Assistant](https://github.com/maxtrax04/outpost-homeassistant) (#100), as a separate project installed with HACS: Outpost's weather, forecasts, and alerts in Home Assistant without YAML. See [docs/home-assistant.md](docs/home-assistant.md#the-integration).
+
 ## [2026.12.2] - 2026-12-24
 
 ### Changed

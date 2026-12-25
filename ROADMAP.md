@@ -111,9 +111,8 @@ These are good ideas that need more thought before they get a milestone.
 - Environment Canada alerts ([#41](../../issues/41))
 - Translations ([#43](../../issues/43))
 - An image renderer for ePaper displays without a browser ([#64](../../issues/64))
-- A Home Assistant integration, installed through HACS, so Outpost's weather, forecast, and alerts appear
-  in Home Assistant without the YAML in docs/home-assistant.md ([#100](../../issues/100)). First a design
-  note on whether a second project is worth keeping up with Home Assistant's changes.
+- The [Home Assistant integration](https://github.com/maxtrax04/outpost-homeassistant) finding the add-on by
+  itself ([#100](../../issues/100)). The integration is out, as a separate project.
 
 ## Why this order
 
