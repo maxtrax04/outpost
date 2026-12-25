@@ -37,6 +37,14 @@ Scanlines, glow, and animation can be turned off in every theme, which helps rea
 - **Per browser:** the "Reduced effects" checkbox in the theme panel turns them off or back on in that browser, and wins over the two above. "Use server default" forgets it. Set `OUTPOST_EFFECTS_TOGGLE=false` to remove the checkbox, so everyone gets `OUTPOST_EFFECTS`. The checkbox is in the theme panel, so `OUTPOST_THEME_SWITCHER=false` removes it too.
 - **To preview:** add `?effects=reduced` (or `?effects=full`) to the address.
 
+## Holidays
+
+On December 24 and 25 (by the date at the location shown), a string of Christmas lights goes up around the edge of the screen, in every theme. December 25 also gets a small tree in the forecast, as soon as that day is in view.
+
+- The lights twinkle slowly. With [reduced effects](#reduced-effects) they stay lit without twinkling or glowing, and on the `ink` theme they are black and white and hold still.
+- To turn it all off, set `OUTPOST_HOLIDAYS=false`.
+- To see it on any day, add `?holiday=christmas` to the address (`?holiday=off` hides it).
+
 ## Phones, tablets, and tall screens
 
 The dashboard adapts to the screen. Tablets, wall displays, and wide screens get the whole dashboard on one screen without scrolling, in every built-in theme: a one-line header, and in landscape the current conditions and forecast on the left with the map and alerts on the right; in portrait the map takes the height left over. Everything is scaled to fill the screen. Phones get a compact layout that scrolls, with the forecast as one row per day. Notches and rounded corners are respected.

@@ -83,6 +83,9 @@ configuration:
   clock_toggle:
     name: 24-hour clock checkbox
     description: Lets each screen choose for itself (default on).
+  holidays:
+    name: Holidays
+    description: A small surprise on the dashboard at Christmas (default on).
   subtitle:
     name: Subtitle
     description: A line under the title. {date} and {time} are replaced with the current date and time.

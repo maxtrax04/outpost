@@ -172,6 +172,41 @@ async function checkReducedEffects(browser) {
     return problems;
 }
 
+async function checkHoliday(browser) {
+    // Christmas lights and the forecast's tree (web/holiday.js), previewed from the address, which
+    // works on any date: up, twinkling, never in the way of a tap, still with reduced effects, and off
+    const problems = [];
+    const page = await browser.newPage({ viewport: VIEWPORTS.wide, reducedMotion: "no-preference" });
+    page.on("console", (message) => {
+        if (message.type() === "error") problems.push(`console error: ${message.text()}`);
+    });
+    page.on("pageerror", (error) => problems.push(`script error: ${error.message}`));
+    const open = async (path) => {
+        await page.goto(`${BASE}${path}`, { waitUntil: "networkidle" });
+        await waitFor(page, () => document.querySelectorAll(".forecast-card .forecast-icon").length > 0, null, 3000);
+        return page.evaluate(() => {
+            const bulbs = document.querySelector(".holiday-bulbs");
+            const corner = document.elementFromPoint(innerWidth / 2, 5);
+            return { bulbs: document.querySelectorAll(".holiday-bulb").length, trees: document.querySelectorAll(".holiday-tree").length,
+                animation: bulbs ? getComputedStyle(bulbs).animationName : null,
+                blocksTaps: Boolean(corner && corner.closest("#holidayLights")) };
+        });
+    };
+    let state = await open("/?holiday=christmas");
+    if (state.bulbs < 40 || state.trees !== 1 || state.animation !== "holiday-twinkle" || state.blocksTaps) {
+        problems.push(`?holiday=christmas gave ${JSON.stringify(state)}`);
+    }
+    if (SCREENSHOTS) await page.screenshot({ path: `${SCREENSHOTS}/holiday.png` });
+    state = await open("/?holiday=christmas&effects=reduced");
+    if (state.bulbs < 40 || state.animation !== "none") problems.push(`reduced effects gave ${JSON.stringify(state)}`);
+    state = await open("/?holiday=christmas&theme=ink");
+    if (state.bulbs < 40 || state.animation !== "none") problems.push(`ink gave ${JSON.stringify(state)}`);
+    state = await open("/?holiday=off");
+    if (state.bulbs || state.trees) problems.push(`?holiday=off gave ${JSON.stringify(state)}`);
+    await page.close();
+    return problems;
+}
+
 async function checkClock(browser) {
     // 12/24-hour clock (web/clock.js): the browser's language, the address, and the viewer's checkbox.
     // A US English browser uses 12-hour times on its own.
@@ -563,6 +598,7 @@ async function checkFraming(browser) {
     }
     report("switching themes with the on-screen switcher", await checkSwitching(browser, themes));
     report("reduced effects (device setting, address, and checkbox)", await checkReducedEffects(browser));
+    report("Christmas lights (preview, reduced effects, ink, off)", await checkHoliday(browser));
     report("12/24-hour clock (language, address, and checkbox)", await checkClock(browser));
     report("location search (address, search, saved choice, home)", await checkLocation(browser));
     report("my location (allowed and refused)", await checkMyLocation(browser));
