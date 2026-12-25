@@ -79,6 +79,12 @@
         return { size, wire, bulbs };
     }
 
+    // Each bulb's own rhythm, in seconds: how often it dims, and a head start so they don't begin together
+    function twinkle(random = Math.random) {
+        const duration = 5 + random() * 9;
+        return { duration, delay: -random() * duration };
+    }
+
     function svg(name, attributes, ...children) {
         const element = root.document.createElementNS(SVG, name);
         for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
@@ -92,7 +98,7 @@
         return parseFloat(root.getComputedStyle(main).getPropertyValue("--pad-base")) || 14;
     }
 
-    // One group per color, so the twinkle animates 4 elements, not every bulb
+    // One group per color; every bulb twinkles by itself (style.css, not with reduced effects)
     function drawLights(box) {
         const width = box.clientWidth;
         const height = box.clientHeight;
@@ -100,10 +106,14 @@
         const { size, wire, bulbs } = strand(width, height, pageMargin());
         const groups = Array.from({ length: COLORS }, (_, color) => svg("g", { class: `holiday-bulbs holiday-bulbs-${color + 1}` }));
         for (const { x, y, angle, color } of bulbs) {
-            groups[color].append(svg("g", { transform: `translate(${x} ${y}) rotate(${angle}) scale(${size})` },
+            const light = svg("g", { class: "holiday-light", transform: `translate(${x} ${y}) rotate(${angle}) scale(${size})` },
                 svg("circle", { class: "holiday-halo", cx: 0, cy: 7, r: 9 }),
                 svg("path", { class: "holiday-bulb", d: "M-2.5 3C-5 7-3 11 0 13C3 11 5 7 2.5 3Z" }),
-                svg("rect", { class: "holiday-cap", x: -2.5, y: -0.5, width: 5, height: 4 })));
+                svg("rect", { class: "holiday-cap", x: -2.5, y: -0.5, width: 5, height: 4 }));
+            const { duration, delay } = twinkle();
+            light.style.animationDuration = `${duration.toFixed(2)}s`;
+            light.style.animationDelay = `${delay.toFixed(2)}s`;
+            groups[color].append(light);
         }
         box.replaceChildren(svg("svg", { width, height, viewBox: `0 0 ${width} ${height}` },
             svg("path", { class: "holiday-wire", d: wire }), ...groups));
@@ -147,7 +157,7 @@
             bauble(1, 11, 11.5), bauble(2, 14, 17), bauble(4, 9, 18), bauble(1, 7, 24.5), bauble(2, 12, 23), bauble(4, 17, 24.5));
     }
 
-    const api = { monthDay, mode, lightsUp, treeIndex, strand, apply, tree };
+    const api = { monthDay, mode, lightsUp, treeIndex, strand, twinkle, apply, tree };
 
     root.OutpostHoliday = api;
 

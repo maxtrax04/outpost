@@ -185,15 +185,16 @@ async function checkHoliday(browser) {
         await page.goto(`${BASE}${path}`, { waitUntil: "networkidle" });
         await waitFor(page, () => document.querySelectorAll(".forecast-card .forecast-icon").length > 0, null, 3000);
         return page.evaluate(() => {
-            const bulbs = document.querySelector(".holiday-bulbs");
+            const lights = [...document.querySelectorAll(".holiday-light")];
             const corner = document.elementFromPoint(innerWidth / 2, 5);
             return { bulbs: document.querySelectorAll(".holiday-bulb").length, trees: document.querySelectorAll(".holiday-tree").length,
-                animation: bulbs ? getComputedStyle(bulbs).animationName : null,
+                animation: lights.length ? getComputedStyle(lights[0]).animationName : null,
+                paces: new Set(lights.map((light) => getComputedStyle(light).animationDuration)).size,
                 blocksTaps: Boolean(corner && corner.closest("#holidayLights")) };
         });
     };
     let state = await open("/?holiday=christmas");
-    if (state.bulbs < 40 || state.trees !== 1 || state.animation !== "holiday-twinkle" || state.blocksTaps) {
+    if (state.bulbs < 40 || state.trees !== 1 || state.animation !== "holiday-twinkle" || state.paces < 20 || state.blocksTaps) {
         problems.push(`?holiday=christmas gave ${JSON.stringify(state)}`);
     }
     if (SCREENSHOTS) await page.screenshot({ path: `${SCREENSHOTS}/holiday.png` });

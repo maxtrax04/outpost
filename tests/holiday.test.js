@@ -43,6 +43,14 @@ test("the tree goes on December 25", () => {
     assert.equal(holiday.treeIndex([], "on"), -1);
 });
 
+test("each bulb twinkles at its own pace, already under way", () => {
+    assert.deepEqual(holiday.twinkle(() => 0.5), { duration: 9.5, delay: -4.75 });
+    for (let i = 0; i < 100; i++) {
+        const { duration, delay } = holiday.twinkle();
+        assert.ok(duration >= 5 && duration <= 14 && delay <= 0 && delay >= -duration);
+    }
+});
+
 test("the lights go all the way around, inside the page's margin", () => {
     for (const [width, height, margin] of [[390, 844, 14], [800, 480, 14], [1280, 800, 14], [1280, 800, 28], [3840, 2160, 28]]) {
         const { bulbs, size, wire } = holiday.strand(width, height, margin);

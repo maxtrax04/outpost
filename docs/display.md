@@ -41,7 +41,7 @@ Scanlines, glow, and animation can be turned off in every theme, which helps rea
 
 On December 24 and 25 (by the date at the location shown), a string of Christmas lights goes up around the edge of the screen, in every theme. December 25 also gets a small tree in the forecast, as soon as that day is in view.
 
-- The lights twinkle slowly. With [reduced effects](#reduced-effects) they stay lit without twinkling or glowing, and on the `ink` theme they are black and white and hold still.
+- The lights twinkle at random, each bulb at its own pace. With [reduced effects](#reduced-effects) they stay lit without twinkling or glowing, and on the `ink` theme they are black and white and hold still.
 - To turn it all off, set `OUTPOST_HOLIDAYS=false`.
 - To see it on any day, add `?holiday=christmas` to the address (`?holiday=off` hides it).
 
